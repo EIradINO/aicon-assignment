@@ -480,24 +480,6 @@ func TestItemUsecase_UpdateItem(t *testing.T) {
 			expectError: true,
 			expectedErr: domainErrors.ErrInvalidInput,
 		},
-		{
-			name:  "異常系: バリデーションエラー（無効な日付フォーマット）",
-			id:    1,
-			input: UpdateItemInput{
-				// UpdateItemInputにはPurchaseDateフィールドがないため、
-				// 現在の実装ではUpdateItemInput構造体定義を確認する必要があります。
-				// read_file結果(service.go)によると:
-				// type UpdateItemInput struct {
-				// 	Name          *string `json:"name"`
-				// 	Brand         *string `json:"brand"`
-				// 	PurchasePrice *int    `json:"purchase_price"`
-				// }
-				// なので、日付やカテゴリはUpdateItemInputに含まれていないため、更新できません。
-				// したがって、このテストケースは「本来更新できないフィールド」に関するテストにはなりません。
-				// service.goのUpdateItemInput定義を再確認します。
-			},
-			// ...
-		},
 	}
 
 	for _, tt := range tests {
